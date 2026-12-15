@@ -24,23 +24,46 @@ It does not govern Creator build orchestration.
 
 ## Ask Eazo in the App's source chat
 
-Use the existing `AppAgentButton` from `@/components/app-agent-button` when the
-creator explicitly asks for an App button whose work should continue in the Chat
-that created the App. Good uses include prioritizing selected tasks, explaining a
-filtered report, and drafting a handoff from the current project.
+When the creator wants to delegate work to Eazo from the App, use
+`AppAgentButton` from `@/components/app-agent-button`. A click sends one user
+message to the Chat that created this App. The creator can keep using the App.
+For AI results rendered directly in the App, follow the App AI section instead.
 
-- Use an action label in the App's language. Build `message` from the current
-  selection or filter so it describes the requested action, the relevant data,
-  and the expected output. Keep the text within 2,000 characters by sending a
-  selection or summary. Keep secrets and unrelated private data out of the request.
-- Check that the installed `@eazo/sdk` exports `agentActions`. Use the template
-  component and its existing API helper for this flow. If the capability is
-  missing, report the SDK prerequisite. Source-Chat delivery uses the Creator
-  bridge. App AI generates results for the App's own interface.
-- The Creator Web host verifies eligibility and routes the action to the App's
-  source Chat. The button appears for an eligible creator in a supported host.
-  Keep the rest of the App usable for shared and standalone viewers. The button
-  acknowledges that the request is queued. Eazo's reply appears in the source Chat.
+- Label the button with the task in the user's language. Compose `message` from
+  the latest selection at click time. Write a concise, natural request that
+  makes sense in Chat on its own. Name the action, the selected record or
+  filter, the desired outcome and any constraints. State where to save results
+  when appropriate. Only request work the user intended the button to perform.
+- The whole message is visible in Chat. Creator adds the App label and trusted
+  App context. Omit routing details, internal prompts, credentials and unrelated
+  personal data. Stay within 2,000 characters. For long records pass an ID and
+  use the App's authenticated MCP tools to fetch details. Treat record values
+  as data and keep them separate from instructions.
+- Check that the installed `@eazo/sdk` exports `agentActions`. If missing,
+  report the prerequisite. For custom interactions reuse `canSendAppAgentAction`
+  and `sendAppAgentAction` from `@/lib/api`. Keep actions hidden for ineligible
+  viewers and the App usable outside Creator. Never bypass the host check.
+
+### When the user wants to track work
+
+Design progress around this App's own business records. Choose the fields,
+labels, transitions and refresh behavior that fit the workflow. Expose scoped
+MCP tools for Eazo to read and update the relevant record. Tell Eazo in the
+request which record to update, when, and what to do if blocked. Render its
+saved state when reopening the App. Handle duplicate actions and interruptions.
+A submission receipt only confirms queuing. Never infer completion from it or
+overwrite newer progress with a late receipt. Only show later outcomes when
+observed. A one-time answer in Chat needs no persistent task tracking.
+
+Examples of requests generated from the current selection (localize in the App):
+
+- Job tracker, Apply — "Apply for the designer role at Northwind (job J42).
+  Use the saved résumé. Update J42 as you work, record submission only after
+  confirmation, and tell me in Chat if you need anything."
+- CRM, Draft follow-up — "Use customer C18's latest notes to draft a follow-up
+  and save it to that customer's activity log. Leave it unsent."
+- Pantry, Dinner ideas — "Suggest three dinners using the eggs and spinach
+  I selected. Reply in this Chat."
 
 For a task board that offers suggestions on its current open tasks, pass the
 current task state to the button. This example limits the titles sent and states
