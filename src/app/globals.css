@@ -1,4 +1,7 @@
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
 @import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -7,7 +10,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-family-body, system-ui), sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -49,7 +52,6 @@
 }
 
 body {
-  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
   /* Kill the ~300ms synthetic click delay on touch devices. */
   touch-action: manipulation;
 }
@@ -203,7 +205,8 @@ body {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--color-background-body);
+    color: var(--color-text-primary);
   }
   html {
     @apply font-sans;

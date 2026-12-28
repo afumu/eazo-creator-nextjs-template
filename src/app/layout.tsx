@@ -1,18 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Script from "next/script";
-import { Geist } from "next/font/google";
+import { AstryxProvider } from "./astryx-provider";
 import { EazoProvider } from "@eazo/sdk/react";
 import { AppShell } from "@/components/app-shell";
-import { cn } from "@/utils/utils";
 import { Toaster } from "@/components/ui/sonner";
 import { UserSyncEffect } from "@/components/user-profile/user-sync-effect";
 import { I18nProvider } from "@/components/i18n/i18n-provider";
 import { LocaleSyncEffect } from "@/components/i18n/locale-sync-effect";
 import { getServerLocale } from "@/lib/i18n/server-preference";
 import { getDevAuthScript } from "@/lib/auth/dev";
-
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const SITE_URL = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
@@ -74,7 +71,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={cn("h-full antialiased", "font-sans", geist.variable)}
+      className="h-full antialiased font-sans"
     >
       <body
         className="h-full flex flex-col"
@@ -85,21 +82,23 @@ export default async function RootLayout({
             {devAuthScript}
           </Script>
         )}
-        <AppShell preview={children}>
-          <I18nProvider initialLocale={locale}>
-            <EazoProvider>
-              <LocaleSyncEffect />
-              <UserSyncEffect />
-              <div className="eazo-app-root">{children}</div>
-              <Toaster />
-            </EazoProvider>
-          </I18nProvider>
-          <Script
-            src={EAZO_INSPECTOR_SRC}
-            strategy="afterInteractive"
-            data-eazo-inspector="1"
-          />
-        </AppShell>
+        <AstryxProvider>
+          <AppShell preview={children}>
+            <I18nProvider initialLocale={locale}>
+              <EazoProvider>
+                <LocaleSyncEffect />
+                <UserSyncEffect />
+                <div className="eazo-app-root">{children}</div>
+                <Toaster />
+              </EazoProvider>
+            </I18nProvider>
+            <Script
+              src={EAZO_INSPECTOR_SRC}
+              strategy="afterInteractive"
+              data-eazo-inspector="1"
+            />
+          </AppShell>
+        </AstryxProvider>
       </body>
     </html>
   );

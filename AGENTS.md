@@ -3,7 +3,29 @@
 Build the requested interaction directly in `src/app/page.tsx`. Replace the entire
 placeholder, including its marker. Add routes only for distinct screens. Prefer
 one page for a small tool and extract only shared or complex components.
-Use Bun, Next.js App Router, TypeScript, Tailwind v4 and the existing UI primitives.
+Use Bun, Next.js App Router, TypeScript, Astryx and Tailwind v4.
+
+## Astryx UI
+
+Use Astryx for new product controls, forms, navigation, overlays and typography.
+Keep the existing Eazo platform components. Leave shadcn/ui for those existing
+integrations. Use Tailwind for layout and responsive spacing. Preserve custom
+artwork, charts, games and the creator's chosen visual direction.
+
+Use the installed CLI from the project root. Look up unfamiliar props and
+import components from their documented entry points (e.g. `@astryxdesign/core/Button`).
+
+- Find components with `bun run astryx search <keyword>` and check usage with
+  `bun run astryx component <Name>`.
+- Check tokens with `bun run astryx docs tokens` and page patterns with
+  `bun run astryx template --list`. Keep the existing routes and platform shell.
+
+Neutral is already active for both the App and cover preview. Keep it unless
+another official theme better fits the brief. Run `bun run astryx theme list`,
+install the selected theme package at the exact installed Core version, then run
+`bun run astryx theme add <slug>` and `bun run astryx theme use <slug>`.
+Let the CLI maintain `src/astryx-themes.ts`. Keep globals.css first in the layout
+so the cascade layer order precedes theme styles.
 
 ## Cover preview
 
@@ -50,7 +72,7 @@ language, set `appLanguage.fixed` in `src/lib/i18n/locale.ts` and write product
 copy directly in JSX. No language picker or duplicate translations needed.
 For multiple languages or a new locale, see `references/i18n.md`.
 
-Follow the selected design. Use existing theme variables, shared primitives
+Follow the selected design. Use Astryx tokens, components
 and lucide-react icons. Keep CSS imports first, use next/font for fonts, and
 keep screen styles local. RootLayout's .eazo-app-root already pads all four edges.
 Use h-app for a single-screen layout or min-h-app for a scrolling page.
