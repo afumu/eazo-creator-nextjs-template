@@ -8,7 +8,9 @@ Use Bun, Next.js App Router, TypeScript, Astryx and Tailwind v4.
 ## Mobile-first
 
 Follow the official Astryx workflow below inside the existing Eazo App shell.
-Keep the routes, providers and platform controls intact when adapting a template.
+Use its components for the actual page controls and layout. Keep routes, providers
+and platform controls intact. Reuse the host Skill's Astryx build recommendation
+when provided and query related components together.
 Respect explicit requirements and selected designs.
 
 - Adapt wide tables, sidebars and multi-column layouts to narrow screens.
@@ -101,10 +103,12 @@ import { upsertUser } from "@/lib/db/queries";
 
 ## Verification
 
-Verify the main interaction at 375px and 390px widths. Check wrapping,
-horizontal overflow, keyboard clearance and the last scrollable action.
-Follow the host Skill's verification and delivery steps when provided. For standalone template changes run
-`bun run lint`, `bun test` and `bun run build`.
+For generated Apps follow the host Skill's verification and release steps.
+Start with one phone width (390px). Check wrapping, horizontal overflow, keyboard
+clearance and the last scrollable action. Expand to 375px if layout is uncertain.
+The host runs Astryx doctor on the project before upload.
+
+For standalone template changes, run `bun run lint`, `bun test` and `bun run build`.
 
 For standalone multi-user tests, run `bun run dev` with a test database.
 Load `/?__dev_user=alice` or `/?__dev_user=bob` in separate browser contexts.

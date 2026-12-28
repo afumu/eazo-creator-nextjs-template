@@ -5,9 +5,8 @@ import { useEffect } from "react";
 import { AlertCircle, Home, RotateCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@astryxdesign/core/Button";
 import { ErrorPageShell } from "@/components/errors/error-page-shell";
-import { cn } from "@/utils/utils";
 
 type ErrorProps = {
   error: Error & { digest?: string };
@@ -53,17 +52,20 @@ export default function Error({ error, reset }: ErrorProps) {
         ) : null}
 
         <div className="mt-8 flex w-full flex-col gap-2 sm:flex-row sm:justify-center">
-          <Button size="lg" className="gap-2" onClick={() => reset()}>
-            <RotateCcw className="size-4" />
-            {t("errors.generic.tryAgain")}
-          </Button>
-          <Link
+          <Button
+            size="lg"
+            variant="primary"
+            label={t("errors.generic.tryAgain")}
+            icon={<RotateCcw className="size-4" />}
+            onClick={reset}
+          />
+          <Button
             href="/"
-            className={cn(buttonVariants({ variant: "outline", size: "lg" }), "gap-2")}
-          >
-            <Home className="size-4" />
-            {t("errors.generic.backHome")}
-          </Link>
+            as={Link}
+            size="lg"
+            label={t("errors.generic.backHome")}
+            icon={<Home className="size-4" />}
+          />
         </div>
       </div>
     </ErrorPageShell>

@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useEazo } from "@eazo/sdk/react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button";
+import { Button } from "@astryxdesign/core/Button";
 import { canSendAppAgentAction, sendAppAgentAction } from "@/lib/api";
 
 interface AppAgentButtonProps {
@@ -47,7 +47,14 @@ function UserAction({ message, context, children, className }: AppAgentButtonPro
 
   return (
     <div className="grid justify-items-start gap-2">
-      <Button type="button" className={className} disabled={status === "sending"} onClick={send}>
+      <Button
+        className={className}
+        size="lg"
+        variant="primary"
+        label={typeof children === "string" ? children : ""}
+        isLoading={status === "sending"}
+        onClick={send}
+      >
         {status === "sending" ? t("appAgentAction.sending") : children}
       </Button>
       <div role="status" className="text-sm">
