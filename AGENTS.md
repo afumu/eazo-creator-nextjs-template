@@ -5,78 +5,19 @@ placeholder, including its marker. Add routes only for distinct screens. Prefer
 one page for a small tool and extract only shared or complex components.
 Use Bun, Next.js App Router, TypeScript, Astryx and Tailwind v4.
 
-## Astryx UI
+## Mobile-first
 
-Use Astryx for new product controls, forms, navigation, overlays and typography.
-Keep the existing Eazo platform components. Leave shadcn/ui for those existing
-integrations. Use Tailwind for layout and responsive spacing. Preserve custom
-artwork, charts, games and the creator's chosen visual direction.
+Follow the official Astryx workflow below inside the existing Eazo App shell.
+Keep the routes, providers and platform controls intact when adapting a template.
+Respect explicit requirements and selected designs.
 
-Use the installed CLI from the project root. Look up unfamiliar props and
-import components from their documented entry points (e.g. `@astryxdesign/core/Button`).
-
-- Find components with `bun run astryx search <keyword>` and check usage with
-  `bun run astryx component <Name>`.
-- Check tokens with `bun run astryx docs tokens` and page patterns with
-  `bun run astryx template --list`. Keep the existing routes and platform shell.
-
-Keep Astryx Neutral for both the App and cover preview by default. Change the
-theme only for an explicit visual brief or selected design. Run
-`bun run astryx theme list`, install the chosen package at the installed Core
-version, then run `bun run astryx theme add <slug>` and
-`bun run astryx theme use <slug>`. Let the CLI maintain `src/astryx-themes.ts`.
-Keep globals.css first in the layout to preserve the cascade layer order.
-
-## Mobile design
-
-Default to Quiet Native, an iOS-inspired layout using Astryx Neutral. Use this
-direction with the installed theme. Honor explicit styles and selected designs
-first. Keep the same typography, controls and spacing across product categories.
-Adapt the content, layout, imagery and one accent to the task. A school or habit
-tracker should stay calm and legible unless the creator asks for a playful style.
-
-### First screen
-
-- Open with a compact task title and useful context such as the date. Skip
-  motivational headlines, oversized logos and decorative emoji badges.
-- For trackers, group the main number, period and progress in one summary.
-  Follow with a segmented control only when it switches useful views, then a
-  white group of actionable rows. Align names and hints left, values right.
-  For homework, show subjects and assignments. For workouts, show exercises
-  and sets. For finance, lead with the amount and recent transactions.
-- Give at most one summary visual emphasis. When useful, use a relevant image
-  or texture with enough contrast for text, such as dark fabric for training,
-  notebook paper for study or a destination photo for travel. Use a solid
-  surface if imagery is unavailable. Avoid blue-purple gradients, decorative
-  bubbles, colored shadows and nested cards.
-- With no data, show one short prompt and the primary action, such as “添加第一项作业”.
-  Omit empty charts, 0/0 rings, invented records and dashed placeholder boxes.
-  Keep synthetic data confined to the existing cover preview contract.
-
-### Phone layout
-
-- Start at 390px wide with 14–18px side margins, 12–16px between sections,
-  16px inner padding, 18–22px group radii and 52–64px rows that grow with text.
-  Use one main scroll area. Keep the primary task visible on the first screen.
-- Use a system font stack and scalable type. Aim for 18–22px page titles,
-  16–18px section titles, 15–16px body, 12–14px hints and 32–40px key numbers.
-- Prefer theme tokens. Light-mode targets are #F5F6F8 canvas, white groups,
-  #151517 text, #737780 secondary text and #ECEEF1 separators. Use near-black
-  primary buttons and selected segments with white labels. Adjust contrast
-  for small text and dark mode. Pair color signals with labels or icons.
-- Use a stable, labeled bottom tab bar for distinct top-level destinations.
-  Skip tabs for a single task. Use back navigation for details and a bottom
-  sheet for short edits when practical. Keep actions reachable above the keyboard.
-- Give controls at least 44 × 44 CSS px of tappable space. Keep the last row
-  reachable above fixed bars. Respect reduced motion and existing safe areas.
-
-### Before delivery
-
-Check new controls for actual Astryx imports. Query Button, CheckboxInput,
-SegmentedControl, Field or Dialog as needed. Replace hand-drawn equivalents
-and new `@/components/ui/*` imports when Astryx covers the interaction.
-Check the populated and empty layouts for repeated headings, competing accents,
-readable contrast and an obvious next action.
+- Adapt wide tables, sidebars and multi-column layouts to narrow screens.
+  Allow larger text and natural scrolling without horizontal page overflow.
+- Keep touch targets at least 44 × 44 CSS pixels and actions above the keyboard.
+- Keep `.eazo-app-root` and its four safe insets. Use `h-app` for a single screen
+  or `min-h-app` for scrolling pages. Avoid double padding on children.
+- For immersive media, put `data-eazo-immersive` on the direct page element.
+  Use `safe-pt`, `safe-pb` and `safe-px` on exposed controls and fixed overlays.
 
 ## Cover preview
 
@@ -116,23 +57,12 @@ Keep the SDK eligibility check. The platform routes owners to the original
 Chat and authorized viewers to their own main Chat. A receipt means queued.
 Keep shared views usable when the host lacks support.
 
-## Language and design
+## Language
 
 Use the requested language, defaulting to the conversation language. For one
 language, set `appLanguage.fixed` in `src/lib/i18n/locale.ts` and write product
 copy directly in JSX. No language picker or duplicate translations needed.
 For multiple languages or a new locale, see `references/i18n.md`.
-
-Follow the selected design. Use Astryx tokens, components
-and lucide-react icons. Keep CSS imports first and screen styles local.
-Use next/font only when the design calls for a custom font.
-RootLayout's .eazo-app-root already pads all four edges.
-Use h-app for a single-screen layout or min-h-app for a scrolling page.
-Keep full-bleed backgrounds on the root. Avoid duplicate insets on children.
-For immersive media, put data-eazo-immersive on the direct page element.
-Use safe-pt, safe-pb and safe-px for exposed controls in immersive layouts
-and viewport-fixed overlays. Keep labels accessible and tap targets comfortable. Handle loading,
-empty, failure and success states where applicable.
 
 ## Common imports
 
@@ -179,3 +109,38 @@ Follow the host Skill's verification and delivery steps when provided. For stand
 For standalone multi-user tests, run `bun run dev` with a test database.
 Load `/?__dev_user=alice` or `/?__dev_user=bob` in separate browser contexts.
 Use `/?__dev_user=none` for anonymous access or `bun run dev:real` for real login.
+
+<!-- ASTRYX:START -->
+Astryx v0.7.36 · 180 components
+CLI: run every command as `bunx astryx <cmd>` (shown below as `astryx ...`).
+
+SETUP (once, in app entry e.g. main.tsx) — without these, components render unstyled:
+  import "@astryxdesign/core/reset.css";
+  import "@astryxdesign/core/astryx.css";
+  reset.css makes the page follow the OS light/dark setting. Existing app whose own colors don't follow it (no light-dark() or prefers-color-scheme): add :where(html:not([data-theme])) { color-scheme: light } after the imports, plus .dark { color-scheme: dark } if it puts .dark on <html>. A <Theme> doesn't change the app's own colors.
+
+WORKFLOW — start every page from a template, never from scratch:
+1. `astryx build "<idea>"` — names the template to scaffold from and the parts it lacks.
+2. `astryx template <name> <path>` — scaffold it; keep its frame, gap and padding; replace the content.
+3. `astryx component <Name>` to read props before using one; `astryx template <Block>` prints a block example to read for a part it lacks. Astryx names differ from other libraries: buttons, badges, tokens and tabs take their text in `label` (Text, Heading and Link take children), booleans start with `is` or `has` (`isOpen`, `isDisabled`), and every input takes `value` and `onChange`.
+Changing an existing page? Keep it: skip step 2 and add components inside its sections; read a block example when it helps.
+Before you deliver a build, run `astryx doctor --built <dir>`; don't deliver it if it fails.
+When asked to share a page as one file, run `astryx experimental export <page.tsx>`: the file opens anywhere and its controls work; `--reverse` gets the source back.
+
+RULES:
+- No <div> — components handle all layout and spacing.
+- Read `astryx docs layout` before changing a template's frame.
+- Dense data = rows (Table, List/Item), not Card-wrapped lists. Badge = counts only.
+- Style with component props first, then Tailwind utilities backed by tokens. No raw hex/px.
+- Palettes and custom colors go through the theme, never :root overrides; so does a denser or roomier app, never gap and padding changes page by page. A change to one kind of part (the sidebar, its selected item, the gaps in a form) is a theme change too, not props on one page. Run `astryx theme add <slug>` to import; in code, extend an imported theme to customize it; `theme eject <slug>` only forks source. See `astryx docs theme`.
+- SELF-CHECK: re-read the file; replace any style={{…}}, raw <div>/<span>, imported .css/@apply, or hardcoded/arbitrary value (bg-[#fff], p-[13px]) with the component or a token-backed utility.
+
+`astryx help` lists every command. Key ones beyond the workflow:
+  search "<query>"   find any component / hook / doc / template
+  discover <words>   integrations you could add
+  docs <topic>       getting-started, principles, tokens, theme … (`astryx docs` lists all)
+  docs cli           commands and API reference
+  docs authoring     build an integration package, and every field it holds
+  upgrade --from <old version> --apply   run after a dependency bump
+To remove this block, run `astryx init --remove-agents`, which removes it from the agent files at the project root and in the folder you run it in; from any other file it leaves, delete everything from ASTRYX:START to ASTRYX:END.
+<!-- ASTRYX:END -->
