@@ -8,7 +8,7 @@ const upsertUser = mock(async (user: { id: string }) => user);
 mock.module("@/lib/db/queries", () => ({ upsertUser }));
 
 const { getDevAuthScript, getDevUser } = await import("./dev");
-const { requireAuth } = await import("./index");
+const { optionalAuth, requireAuth } = await import("./index");
 const { GET: profile } = await import("@/app/api/user/profile/route");
 
 const savedEnv = { ...process.env };
@@ -32,6 +32,25 @@ afterEach(() => {
     if (savedEnv[key] === undefined) delete process.env[key];
     else process.env[key] = savedEnv[key];
   }
+});
+
+test("public routes allow missing sessions but still verify supplied identities", () => {
+  expect(optionalAuth(request(null))).toEqual({ ok: true, user: null });
+  expect(requireAuth(request(null)).ok).toBe(false);
+  expect(optionalAuth(request(session("alice")))).toMatchObject({
+    ok: true, user: { id: "__eazo_dev__alice" },
+  });
+  for (const raw of ["", "broken", JSON.stringify({ userId: "alice" })]) {
+    const result = optionalAuth(request(raw));
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.response.status).toBe(401);
+  }
+});
+
+test("public submission support keeps the MCP endpoint private", async () => {
+  const { POST } = await import("@/app/api/mcp/route");
+  const response = await POST(new NextRequest("http://localhost/api/mcp", { method: "POST" }));
+  expect(response.status).toBe(401);
 });
 
 test("each alias has a stable identity and the profile API upserts separate users", async () => {
@@ -86,6 +105,7 @@ test("real sessions pass the SDK verifier with mock auth on, off and in producti
     const auth = requireAuth(request(raw));
     expect(auth.ok).toBe(true);
     if (auth.ok) expect(auth.user.id).toBe("real-user");
+    expect(optionalAuth(request(raw))).toEqual(auth);
   }
 });
 

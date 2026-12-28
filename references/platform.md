@@ -15,6 +15,32 @@ await upsertUser({ id, email, name, avatarUrl });
 Scope every read and mutation to that id. Reuse the same validation and
 ownership checks in MCP tools. Never use the owner supplied in a request body.
 
+### Public submissions
+
+For an open signup, keep the form accessible without login. Use the same client
+`request()` helper. In the public POST route, use a strict input schema and a
+shared query that checks the event is open before inserting the response.
+
+```ts
+const auth = optionalAuth(req);
+if (!auth.ok) return auth.response;
+const input = signupSchema.safeParse(await req.json().catch(() => null));
+if (!input.success) return Response.json({ error: "Invalid signup" }, { status: 400 });
+if (auth.user) {
+  const { id, email, name, avatarUrl } = auth.user;
+  await upsertUser({ id, email, name, avatarUrl });
+}
+await createSignup(input.data, auth.user?.id ?? null);
+return Response.json({ submitted: true }, { status: 201 });
+```
+
+Import `optionalAuth` from `@/lib/auth`. Define `signupSchema` and `createSignup`
+for the App. Accept only the form fields, bound their lengths and enforce any
+submission limits in the write path. Use a nullable author foreign key to
+`users.id`. A missing session has no author. A supplied invalid session fails
+with 401. Protect the organizer's list and management operations separately,
+including when called through MCP.
+
 ### AI
 
 - The template `appAi` helper is server-side only. Never import it, or direct SDK `ai`, in `"use client"` files, components, hooks, browser code, or `src/lib/api/` helpers.

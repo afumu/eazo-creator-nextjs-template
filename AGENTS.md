@@ -7,14 +7,17 @@ Use Bun, Next.js App Router, TypeScript, Astryx and Tailwind v4.
 
 ## Mobile-first
 
-Follow the official Astryx workflow below inside the existing Eazo App shell.
-Use its components for the actual page controls and layout. Keep routes, providers
-and platform controls intact. Reuse the host Skill's Astryx build recommendation
-when provided and query related components together.
-Respect explicit requirements and selected designs.
+Use the official Astryx workflow below in the existing Eazo shell. The host's
+`data.astryx.recommendation` completes step 1. Adapt the recommended layout
+inside the existing page, preserving routes, providers and platform controls.
+For a fallback match, build from the suggested components in this shell.
+Look up props together, e.g. `bunx astryx component Button Dialog TextInput`.
 
-- Adapt wide tables, sidebars and multi-column layouts to narrow screens.
-  Allow larger text and natural scrolling without horizontal page overflow.
+- Default to the installed Neutral theme. Use Astryx controls, layout primitives,
+  props and theme tokens across light and dark modes. Skip decorative gradients,
+  floating shapes and custom shadows unless the requested design calls for them.
+- Prefer one scrolling column on phones. Fit tables, dialogs and sheets within
+  the available safe width, including at larger text sizes.
 - Keep touch targets at least 44 × 44 CSS pixels and actions above the keyboard.
 - Keep `.eazo-app-root` and its four safe insets. Use `h-app` for a single screen
   or `min-h-app` for scrolling pages. Avoid double padding on children.
@@ -78,7 +81,7 @@ import { request } from "@/lib/api/request";
 Server routes:
 
 ```ts
-import { requireAuth } from "@/lib/auth";
+import { optionalAuth, requireAuth } from "@/lib/auth";
 import { upsertUser } from "@/lib/db/queries";
 ```
 
@@ -95,9 +98,16 @@ import { upsertUser } from "@/lib/db/queries";
   its failure response. Scope every private query to authenticated user.id.
   Never trust an owner ID from input. Keep keys and private data off the client
   and out of source, public assets, logs and error messages.
-- Only add services the task needs. Keep Drizzle schema, queries and migrations
-  in src/lib/db. Include generated migrations. Register user-scoped MCP tools
-  in src/lib/mcp/server.ts. Preserve the MCP transport.
+- For open submissions (e.g. RSVPs), let signed-out visitors submit directly.
+  Use optionalAuth(request) only on public routes. Reject invalid sessions.
+  A null author grants no rights to read, edit or delete responses. Keep private
+  operations and MCP behind requireAuth.
+- New Next.js Apps include a managed database. Persist records there via App APIs.
+  Never save business data to localStorage, sessionStorage, IndexedDB or cookies,
+  including on errors. Keep transient UI state in memory. Preserve platform login and locale.
+- For durable records, include Drizzle schema, queries and migrations in src/lib/db.
+  Register the core read and write tools in src/lib/mcp/server.ts. Reuse the same
+  server queries, input validation and access rules for App APIs and MCP tools.
 - For API examples, AI, memory, storage, MCP or notifications read the relevant section of
   references/platform.md. Use the supplied platform environment.
 
@@ -106,7 +116,8 @@ import { upsertUser } from "@/lib/db/queries";
 For generated Apps follow the host Skill's verification and release steps.
 Start with one phone width (390px). Check wrapping, horizontal overflow, keyboard
 clearance and the last scrollable action. Expand to 375px if layout is uncertain.
-The host runs Astryx doctor on the project before upload.
+The host runs Astryx doctor during verification and reuses a passing result
+for unchanged source at release. Skip separate doctor and production builds.
 
 For standalone template changes, run `bun run lint`, `bun test` and `bun run build`.
 

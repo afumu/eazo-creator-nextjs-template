@@ -6,4 +6,12 @@ export function requireAuth(request: Parameters<typeof sdkRequireAuth>[0]): Auth
   return user ? { ok: true, user } : sdkRequireAuth(request);
 }
 
+/** For public routes only. Reject invalid credentials even when sign-in is optional. */
+export function optionalAuth(
+  request: Parameters<typeof sdkRequireAuth>[0],
+): AuthResult | { ok: true; user: null } {
+  if (request.headers.get("x-eazo-session") === null) return { ok: true, user: null };
+  return requireAuth(request);
+}
+
 export type { User, AuthResult } from "@eazo/sdk/server";
