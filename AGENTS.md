@@ -13,13 +13,16 @@ inside the existing page, preserving routes, providers and platform controls.
 For a fallback match, build from the suggested components in this shell.
 Look up props together, e.g. `bunx astryx component Button Dialog TextInput`.
 
-- Default to the installed Neutral theme. Use Astryx controls, layout primitives,
-  props and theme tokens across light and dark modes.
-- When setup supplies `data.hero`, import `{ HeroCard }` from
-  `@/components/hero-card` for one meaningful home summary (progress, budget,
-  itinerary or countdown). Use the same card in cover preview. Keep other cards
-  neutral. Respect explicit design requests and skip decorative gradients,
-  floating shapes and custom shadows elsewhere by default.
+- Design around the audience, content and main interaction. Follow the user's
+  visual direction. Feel free to adapt, combine or skip reference designs.
+- Default to Astryx Neutral, monochrome controls and restrained accents.
+  Use typography and spacing for hierarchy. Photography, illustration, motion
+  or a more expressive theme can suit a story, artwork or personal gift.
+  Use Astryx primitives, props and theme tokens across light and dark modes.
+- When the host shows the App name and icon, avoid repeating them as a header.
+- If setup supplies `data.hero`, `HeroCard` from `@/components/hero-card` is
+  optional. Use it for a single focal point if the image helps. Keep the same
+  choice in the cover preview. Lists and forms often work well on plain surfaces.
 - Prefer one scrolling column on phones. Fit tables, dialogs and sheets within
   the available safe width, including at larger text sizes.
 - Keep touch targets at least 44 × 44 CSS pixels and actions above the keyboard.
