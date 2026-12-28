@@ -20,44 +20,63 @@ import components from their documented entry points (e.g. `@astryxdesign/core/B
 - Check tokens with `bun run astryx docs tokens` and page patterns with
   `bun run astryx template --list`. Keep the existing routes and platform shell.
 
-Neutral is already active for both the App and cover preview. Keep it unless
-another official theme better fits the brief. Run `bun run astryx theme list`,
-install the selected theme package at the exact installed Core version, then run
-`bun run astryx theme add <slug>` and `bun run astryx theme use <slug>`.
-Let the CLI maintain `src/astryx-themes.ts`. Keep globals.css first in the layout
-so the cascade layer order precedes theme styles.
+Keep Astryx Neutral for both the App and cover preview by default. Change the
+theme only for an explicit visual brief or selected design. Run
+`bun run astryx theme list`, install the chosen package at the installed Core
+version, then run `bun run astryx theme add <slug>` and
+`bun run astryx theme use <slug>`. Let the CLI maintain `src/astryx-themes.ts`.
+Keep globals.css first in the layout to preserve the cascade layer order.
 
 ## Mobile design
 
-Default to an iOS-style experience with Astryx Neutral. Follow an explicit
-creator preference or a selected design first. Otherwise infer the direction
-from the main task without asking the creator to pick a style. For mixed-use
-Apps, choose one direction and keep it consistent across screens and the cover.
-These are layout guidelines. Only use installed Astryx themes in code.
+Default to Quiet Native, an iOS-inspired layout using Astryx Neutral. Use this
+direction with the installed theme. Honor explicit styles and selected designs
+first. Keep the same typography, controls and spacing across product categories.
+Adapt the content, layout, imagery and one accent to the task. A school or habit
+tracker should stay calm and legible unless the creator asks for a playful style.
 
-| Main task | Direction and theme | First screen |
-| --- | --- | --- |
-| Everyday tools, reminders, schedules or unclear brief | iOS · Neutral | Large title, grouped rows on a subtle gray canvas, one clear action and a restrained blue accent. |
-| Fitness, workouts and health tracking | Fitness · Neutral or Gothic | Lead with today's activity and a prominent start or log action. For strength training, show the previous set beside weight and reps. |
-| Notes, reading and focused work | Minimal · Stone or Neutral | Prioritize readable text, whitespace, fine separators and a short list of recent items. |
-| Travel, food and discovery | Lifestyle · Stone or Butter | Lead with relevant photography, useful captions and an obvious way to explore or save. |
-| Learning, challenges and playful habits | Playful · Butter or Y2K | Show the next achievable step, expressive artwork and brief feedback on completion. |
-| Spending, budgets and analytics | Finance · Neutral | Highlight the key amount and period, align numeric columns and group recent transactions by date. |
+### First screen
+
+- Open with a compact task title and useful context such as the date. Skip
+  motivational headlines, oversized logos and decorative emoji badges.
+- For trackers, group the main number, period and progress in one summary.
+  Follow with a segmented control only when it switches useful views, then a
+  white group of actionable rows. Align names and hints left, values right.
+  For homework, show subjects and assignments. For workouts, show exercises
+  and sets. For finance, lead with the amount and recent transactions.
+- Give at most one summary visual emphasis. When useful, use a relevant image
+  or texture with enough contrast for text, such as dark fabric for training,
+  notebook paper for study or a destination photo for travel. Use a solid
+  surface if imagery is unavailable. Avoid blue-purple gradients, decorative
+  bubbles, colored shadows and nested cards.
+- With no data, show one short prompt and the primary action, such as “添加第一项作业”.
+  Omit empty charts, 0/0 rings, invented records and dashed placeholder boxes.
+  Keep synthetic data confined to the existing cover preview contract.
 
 ### Phone layout
 
-- Design around a 390px viewport and adapt to narrower and wider screens.
-  Start with 16–20px side margins, aligned content edges and one main scroll area.
-  Keep the primary task visible on the first screen. Avoid desktop sidebars,
-  dense dashboard grids, nested cards and decorative status bars.
-- Prefer the system font stack, a clear title hierarchy and readable body text
-  around 17px. Let long labels wrap and support larger text. Use theme tokens
-  for surfaces and contrast. Pair color signals with labels or icons.
+- Start at 390px wide with 14–18px side margins, 12–16px between sections,
+  16px inner padding, 18–22px group radii and 52–64px rows that grow with text.
+  Use one main scroll area. Keep the primary task visible on the first screen.
+- Use a system font stack and scalable type. Aim for 18–22px page titles,
+  16–18px section titles, 15–16px body, 12–14px hints and 32–40px key numbers.
+- Prefer theme tokens. Light-mode targets are #F5F6F8 canvas, white groups,
+  #151517 text, #737780 secondary text and #ECEEF1 separators. Use near-black
+  primary buttons and selected segments with white labels. Adjust contrast
+  for small text and dark mode. Pair color signals with labels or icons.
 - Use a stable, labeled bottom tab bar for distinct top-level destinations.
   Skip tabs for a single task. Use back navigation for details and a bottom
   sheet for short edits when practical. Keep actions reachable above the keyboard.
 - Give controls at least 44 × 44 CSS px of tappable space. Keep the last row
   reachable above fixed bars. Respect reduced motion and existing safe areas.
+
+### Before delivery
+
+Check new controls for actual Astryx imports. Query Button, CheckboxInput,
+SegmentedControl, Field or Dialog as needed. Replace hand-drawn equivalents
+and new `@/components/ui/*` imports when Astryx covers the interaction.
+Check the populated and empty layouts for repeated headings, competing accents,
+readable contrast and an obvious next action.
 
 ## Cover preview
 
