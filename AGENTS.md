@@ -14,8 +14,12 @@ For a fallback match, build from the suggested components in this shell.
 Look up props together, e.g. `bunx astryx component Button Dialog TextInput`.
 
 - Default to the installed Neutral theme. Use Astryx controls, layout primitives,
-  props and theme tokens across light and dark modes. Skip decorative gradients,
-  floating shapes and custom shadows unless the requested design calls for them.
+  props and theme tokens across light and dark modes.
+- When setup supplies `data.hero`, import `{ HeroCard }` from
+  `@/components/hero-card` for one meaningful home summary (progress, budget,
+  itinerary or countdown). Use the same card in cover preview. Keep other cards
+  neutral. Respect explicit design requests and skip decorative gradients,
+  floating shapes and custom shadows elsewhere by default.
 - Prefer one scrolling column on phones. Fit tables, dialogs and sheets within
   the available safe width, including at larger text sizes.
 - Keep touch targets at least 44 × 44 CSS pixels and actions above the keyboard.
