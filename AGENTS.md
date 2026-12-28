@@ -27,6 +27,38 @@ install the selected theme package at the exact installed Core version, then run
 Let the CLI maintain `src/astryx-themes.ts`. Keep globals.css first in the layout
 so the cascade layer order precedes theme styles.
 
+## Mobile design
+
+Default to an iOS-style experience with Astryx Neutral. Follow an explicit
+creator preference or a selected design first. Otherwise infer the direction
+from the main task without asking the creator to pick a style. For mixed-use
+Apps, choose one direction and keep it consistent across screens and the cover.
+These are layout guidelines. Only use installed Astryx themes in code.
+
+| Main task | Direction and theme | First screen |
+| --- | --- | --- |
+| Everyday tools, reminders, schedules or unclear brief | iOS · Neutral | Large title, grouped rows on a subtle gray canvas, one clear action and a restrained blue accent. |
+| Fitness, workouts and health tracking | Fitness · Neutral or Gothic | Lead with today's activity and a prominent start or log action. For strength training, show the previous set beside weight and reps. |
+| Notes, reading and focused work | Minimal · Stone or Neutral | Prioritize readable text, whitespace, fine separators and a short list of recent items. |
+| Travel, food and discovery | Lifestyle · Stone or Butter | Lead with relevant photography, useful captions and an obvious way to explore or save. |
+| Learning, challenges and playful habits | Playful · Butter or Y2K | Show the next achievable step, expressive artwork and brief feedback on completion. |
+| Spending, budgets and analytics | Finance · Neutral | Highlight the key amount and period, align numeric columns and group recent transactions by date. |
+
+### Phone layout
+
+- Design around a 390px viewport and adapt to narrower and wider screens.
+  Start with 16–20px side margins, aligned content edges and one main scroll area.
+  Keep the primary task visible on the first screen. Avoid desktop sidebars,
+  dense dashboard grids, nested cards and decorative status bars.
+- Prefer the system font stack, a clear title hierarchy and readable body text
+  around 17px. Let long labels wrap and support larger text. Use theme tokens
+  for surfaces and contrast. Pair color signals with labels or icons.
+- Use a stable, labeled bottom tab bar for distinct top-level destinations.
+  Skip tabs for a single task. Use back navigation for details and a bottom
+  sheet for short edits when practical. Keep actions reachable above the keyboard.
+- Give controls at least 44 × 44 CSS px of tappable space. Keep the last row
+  reachable above fixed bars. Respect reduced motion and existing safe areas.
+
 ## Cover preview
 
 The public `/eazo-cover-preview` route reuses the home page without SDK providers.
@@ -73,8 +105,9 @@ copy directly in JSX. No language picker or duplicate translations needed.
 For multiple languages or a new locale, see `references/i18n.md`.
 
 Follow the selected design. Use Astryx tokens, components
-and lucide-react icons. Keep CSS imports first, use next/font for fonts, and
-keep screen styles local. RootLayout's .eazo-app-root already pads all four edges.
+and lucide-react icons. Keep CSS imports first and screen styles local.
+Use next/font only when the design calls for a custom font.
+RootLayout's .eazo-app-root already pads all four edges.
 Use h-app for a single-screen layout or min-h-app for a scrolling page.
 Keep full-bleed backgrounds on the root. Avoid duplicate insets on children.
 For immersive media, put data-eazo-immersive on the direct page element.
@@ -119,8 +152,9 @@ import { upsertUser } from "@/lib/db/queries";
 
 ## Verification
 
-Verify the main interaction at phone width. Follow the host Skill's verification
-and delivery steps when provided. For standalone template changes run
+Verify the main interaction at 375px and 390px widths. Check wrapping,
+horizontal overflow, keyboard clearance and the last scrollable action.
+Follow the host Skill's verification and delivery steps when provided. For standalone template changes run
 `bun run lint`, `bun test` and `bun run build`.
 
 For standalone multi-user tests, run `bun run dev` with a test database.
