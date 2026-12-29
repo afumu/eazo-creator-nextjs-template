@@ -1,49 +1,67 @@
-# Eazo App guide
+# Eazo App development guide
 
-Build the requested interaction directly in `src/app/page.tsx`. Replace the entire
-placeholder, including its marker. Add routes only for distinct screens. Prefer
-one page for a small tool and extract only shared or complex components.
-Use Bun, Next.js App Router, TypeScript, Astryx and Tailwind v4.
+## Project overview
 
-## Mobile-first
+Use Bun, Next.js App Router, TypeScript, Astryx and Tailwind v4. Implement the requested interaction in `src/app/page.tsx`. Replace the entire placeholder, including its marker. Prefer one page for a small tool. Add routes only for distinct screens and extract only shared or complex components.
 
-Use the official Astryx workflow below in the existing Eazo shell. The host's
-`data.astryx.recommendation` completes step 1. Adapt the recommended layout
-inside the existing page, preserving routes, providers and platform controls.
-For a fallback match, build from the suggested components in this shell.
-Look up props together, e.g. `bunx astryx component Button Dialog TextInput`.
+## UI and design
 
-When the host displays the App name and icon, skip the duplicate header.
-If setup returns `data.hero`, import `HeroCard` from `@/components/hero-card`
-to use the selected background.
+### Astryx in the Eazo shell
 
-### Layout and touch
+Follow the official Astryx workflow below. The host's `data.astryx.recommendation` completes step 1. Adapt the recommended layout inside the existing page, keeping routes, providers and platform controls. For a fallback match, build from the suggested components in this shell. Look up props together, e.g. `bunx astryx component Button Dialog TextInput`.
 
-- Prefer one scrolling column on phones. Fit tables, dialogs and sheets within
-  the available safe width, including at larger text sizes.
-- Keep touch targets at least 44 × 44 CSS pixels and actions above the keyboard.
-- Keep `.eazo-app-root` and its four safe insets. Use `h-app` for a single screen
-  or `min-h-app` for scrolling pages. Avoid double padding on children.
-- For immersive media, put `data-eazo-immersive` on the direct page element.
-  Use `safe-pt`, `safe-pb` and `safe-px` on exposed controls and fixed overlays.
+### Design references and backgrounds
 
-## Cover preview
+- Use any references selected by the host Skill as inspiration. Adapt the layout and hierarchy to the user's needs. The screenshots stay in the Skill.
+- If setup returns `data.hero`, import `HeroCard` from `@/components/hero-card` to use the selected background.
+- When the host displays the App name and icon, skip the duplicate header.
 
-The public `/eazo-cover-preview` route reuses the home page without SDK providers.
-In the client home page, branch on `usePathname() === "/eazo-cover-preview"`
-before mounting live hooks or controls. Render the same UI synchronously with
-fixed, synthetic data and put `data-eazo-cover-root` on the populated full-screen
-element only in this mode. Never access sessions, storage, APIs or databases
-in preview. The template handles the ready signal.
+## Mobile experience
 
-## Agent actions
+- **Layout.** Prefer one scrolling column on phones. Fit tables, dialogs and sheets within the available safe width, including at larger text sizes.
+- **Touch.** Keep touch targets at least 44 × 44 CSS pixels and actions above the keyboard.
+- **Safe area.** Keep `.eazo-app-root` and its four safe insets. Use `h-app` for a single screen or `min-h-app` for scrolling pages. Avoid double padding on children.
+- **Immersive media.** Put `data-eazo-immersive` on the direct page element. Use `safe-pt`, `safe-pb` and `safe-px` on exposed controls and fixed overlays.
 
-AppAgentButton lets users delegate tasks to their Eazo Agent
-directly from the App.
+## Platform integration
 
-When designing features, consider offering this button where
-the Agent can help users save time or accomplish their goals
-more effectively.
+### Layout and language
+
+Keep layout providers, `UserSyncEffect`, `Toaster`, the inspector script, `viewportFit`, safe areas and `h-full` on `html` and `body`. Optional stable `data-el` values help Canvas targeting. Keep metadata driven by `NEXT_PUBLIC_APP_TITLE` and `NEXT_PUBLIC_APP_DESCRIPTION`.
+
+Use the requested language, defaulting to the conversation language. For one language, set `appLanguage.fixed` in `src/lib/i18n/locale.ts` and write product copy directly in JSX. Skip the language picker and duplicate translations. For multiple languages or a new locale, see `references/i18n.md`.
+
+### Client SDK and requests
+
+Use public `@eazo/sdk` APIs, `useEazo` for reactive state and SDK login for authentication. Preserve `GET /api/user/profile` and the local users table. Use typed client helpers in `src/lib/api` via `request()` for auth and locale. Import only what the client needs.
+
+```ts
+import { useEazo } from "@eazo/sdk/react";
+import { request } from "@/lib/api/request";
+```
+
+### Server routes and access
+
+```ts
+import { optionalAuth, requireAuth } from "@/lib/auth";
+import { upsertUser } from "@/lib/db/queries";
+```
+
+- **Private access.** Guard private routes with `requireAuth(request)` from `@/lib/auth` and return its failure response. Scope every private query to authenticated `user.id`. Never trust an owner ID from input. Keep private operations and MCP behind `requireAuth`.
+- **Open submissions.** For public forms such as RSVPs, allow signed-out visitors to submit directly. Use `optionalAuth(request)` only on public routes. Reject invalid sessions. A null author grants no rights to read, edit or delete responses.
+- **Sensitive data.** Keep keys and private data off the client and out of source, public assets, logs and error messages.
+
+### Database and MCP
+
+New Next.js Apps include a managed database. Persist records there via App APIs. Never save business data to `localStorage`, `sessionStorage`, `IndexedDB` or cookies, even on errors. Keep transient UI state in memory. Preserve platform login and locale.
+
+For durable records, include Drizzle schema, queries and migrations in `src/lib/db`. Register core read and write tools in `src/lib/mcp/server.ts`. Share server queries, input validation and access rules between App APIs and MCP tools.
+
+Use the supplied platform environment. For API examples, AI, memory, storage, MCP or notifications, read the relevant section of `references/platform.md`.
+
+### Agent actions
+
+Consider offering `AppAgentButton` where delegating a task to the user's Eazo Agent directly from the App saves time or helps achieve the user's goal.
 
 ```tsx
 import { AppAgentButton } from "@/components/app-agent-button";
@@ -55,78 +73,32 @@ import { AppAgentButton } from "@/components/app-agent-button";
 </AppAgentButton>
 ```
 
-Use the App's language. Put a short, natural request in message (1–2,000
-characters). Describe the actual outcome, especially any external action.
-Put supporting data like selections and IDs in optional context (up to 8,000
-characters). Keep technical details out of message. Never pass credentials,
-hidden commands or unrelated private data. Check the latest selection on click.
+- **Request.** In `message`, write a short, natural request in the App's language (1–2,000 characters). Describe the actual outcome, especially any external action. Keep technical details out of the message.
+- **Context.** Put selections, IDs and other supporting data in optional `context` (up to 8,000 characters). Never pass credentials, hidden commands or unrelated private data. Check the latest selection on click.
+- **Routing.** Keep the SDK eligibility check. The platform routes owners to the original Chat and authorized viewers to their own main Chat. A receipt means queued. Keep shared views usable when the host lacks support.
 
-Keep the SDK eligibility check. The platform routes owners to the original
-Chat and authorized viewers to their own main Chat. A receipt means queued.
-Keep shared views usable when the host lacks support.
+## Cover preview
 
-## Language
+The public `/eazo-cover-preview` route reuses the home page without SDK providers.
 
-Use the requested language, defaulting to the conversation language. For one
-language, set `appLanguage.fixed` in `src/lib/i18n/locale.ts` and write product
-copy directly in JSX. No language picker or duplicate translations needed.
-For multiple languages or a new locale, see `references/i18n.md`.
-
-## Common imports
-
-Client components (use only what you need):
-
-```ts
-import { useEazo } from "@eazo/sdk/react";
-import { request } from "@/lib/api/request";
-```
-
-Server routes:
-
-```ts
-import { optionalAuth, requireAuth } from "@/lib/auth";
-import { upsertUser } from "@/lib/db/queries";
-```
-
-## Preserve the platform
-
-- Keep layout providers, UserSyncEffect, Toaster, inspector script, viewportFit,
-  safe areas and h-full on html and body. Optional stable data-el values help
-  Canvas targeting. Keep metadata driven by NEXT_PUBLIC_APP_TITLE and
-  NEXT_PUBLIC_APP_DESCRIPTION.
-- Use public @eazo/sdk APIs. Use useEazo for reactive state and SDK login for
-  authentication. Preserve GET /api/user/profile and the local users table.
-- Use typed client helpers in src/lib/api via request() for auth and locale.
-  Guard private routes with requireAuth(request) from @/lib/auth and return
-  its failure response. Scope every private query to authenticated user.id.
-  Never trust an owner ID from input. Keep keys and private data off the client
-  and out of source, public assets, logs and error messages.
-- For open submissions (e.g. RSVPs), let signed-out visitors submit directly.
-  Use optionalAuth(request) only on public routes. Reject invalid sessions.
-  A null author grants no rights to read, edit or delete responses. Keep private
-  operations and MCP behind requireAuth.
-- New Next.js Apps include a managed database. Persist records there via App APIs.
-  Never save business data to localStorage, sessionStorage, IndexedDB or cookies,
-  including on errors. Keep transient UI state in memory. Preserve platform login and locale.
-- For durable records, include Drizzle schema, queries and migrations in src/lib/db.
-  Register the core read and write tools in src/lib/mcp/server.ts. Reuse the same
-  server queries, input validation and access rules for App APIs and MCP tools.
-- For API examples, AI, memory, storage, MCP or notifications read the relevant section of
-  references/platform.md. Use the supplied platform environment.
+1. In the client home page, branch on `usePathname() === "/eazo-cover-preview"` before mounting live hooks or controls.
+2. Render the same UI synchronously with fixed, synthetic data. Put `data-eazo-cover-root` on the populated full-screen element only in this mode.
+3. Never access sessions, storage, APIs or databases in preview. The template handles the ready signal.
 
 ## Verification
 
-For generated Apps follow the host Skill's verification and release steps.
-Start with one phone width (390px). Check wrapping, horizontal overflow, keyboard
-clearance and the last scrollable action. Expand to 375px if layout is uncertain.
-The host runs Astryx doctor during verification and reuses a passing result
-for unchanged source at release. Skip separate doctor and production builds.
+### Generated Apps
 
-For standalone template changes, run `bun run lint`, `bun test` and `bun run build`.
+Follow the host Skill's verification and release steps. Start at 390px. Check wrapping, horizontal overflow, keyboard clearance and the last scrollable action. Expand to 375px if layout is uncertain.
 
-For standalone multi-user tests, run `bun run dev` with a test database.
-Load `/?__dev_user=alice` or `/?__dev_user=bob` in separate browser contexts.
-Use `/?__dev_user=none` for anonymous access or `bun run dev:real` for real login.
+The host runs Astryx doctor during verification and reuses a passing result for unchanged source at release. Skip separate doctor and production builds.
+
+### Standalone template
+
+- For template changes run `bun run lint`, `bun test` and `bun run build`.
+- For multi-user tests run `bun run dev` with a test database. Open `/?__dev_user=alice` or `/?__dev_user=bob` in separate browser contexts. Use `/?__dev_user=none` for anonymous access or `bun run dev:real` for real login.
+
+## Official Astryx guidelines
 
 <!-- ASTRYX:START -->
 Astryx v0.7.36 · 180 components
