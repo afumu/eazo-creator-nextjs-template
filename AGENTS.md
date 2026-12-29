@@ -8,7 +8,11 @@ Use Bun, Next.js App Router, TypeScript, Astryx and Tailwind v4. Implement the r
 
 ### Astryx in the Eazo shell
 
-Follow the official Astryx workflow below. The host's `data.astryx.recommendation` completes step 1. Adapt the recommended layout inside the existing page, keeping routes, providers and platform controls. For a fallback match, build from the suggested components in this shell. Look up props together, e.g. `bunx astryx component Button Dialog TextInput`.
+Follow the official Astryx workflow below. The host's `data.astryx.recommendation` completes step 1. Adapt the recommended layout inside the existing page, keeping routes, providers and platform controls. For a fallback match, build from the suggested components in this shell.
+
+For step 3, use the official signatures already returned in `data.astryx.usage`. Apply `data.astryx.aliases` to component names. `!` marks required props. Import each named export from `@astryxdesign/core/<Name>` unless a different subpath follows `from`. Use the suggested combinations or design your own.
+
+Start implementing with these signatures. For example, `ListItem` comes from `List`, `DialogHeader` from `Dialog`, and `DateInput` uses `ISODateString` from `@astryxdesign/core/Calendar`. If setup details are absent, `references/astryx/essentials.md` is an optional quick reference for the matching version. Batch missing names through the host Skill or use the installed CLI for specific gaps. Avoid loading the full JSON catalog.
 
 ### Design references and backgrounds
 
@@ -97,10 +101,14 @@ The host runs Astryx doctor at release. Skip separate doctor and production buil
 
 ### Standalone template
 
+- After upgrading Astryx, install matching Core and CLI versions, then run `node scripts/generate-astryx-reference.mjs` and keep the refreshed references with the upgrade.
 - For template changes run `bun run lint`, `bun test` and `bun run build`.
 - For multi-user tests run `bun run dev` with a test database. Open `/?__dev_user=alice` or `/?__dev_user=bob` in separate browser contexts. Use `/?__dev_user=none` for anonymous access or `bun run dev:real` for real login.
 
 ## Official Astryx guidelines
+
+In this shell setup already performed step 1, the existing page covers step 2, and returned signatures cover step 3 for those props. The host verification runs doctor.
+
 
 <!-- ASTRYX:START -->
 Astryx v0.7.36 · 180 components

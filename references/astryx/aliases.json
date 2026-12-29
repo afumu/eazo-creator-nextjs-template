@@ -1,0 +1,9 @@
+{
+  "Select": "Selector",
+  "Textarea": "TextArea",
+  "Input": "TextInput",
+  "InputNumber": "NumberInput",
+  "DatePicker": "DateInput",
+  "Modal": "Dialog",
+  "Progress": "ProgressBar"
+}
