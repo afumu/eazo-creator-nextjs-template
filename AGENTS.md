@@ -1,8 +1,10 @@
 # Eazo App development guide
 
-## Project overview
+## Start here
 
 Use Bun, Next.js App Router, TypeScript, Astryx and Tailwind v4. Implement the requested interaction in `src/app/page.tsx`. Replace the entire placeholder, including its marker. Prefer one page for a small tool. Add routes only for distinct screens and extract only shared or complex components.
+
+For new Apps, use [the framework quickstart](references/development.md) and the setup result. Read the quickstart once, then write the first feature. Keep the existing shell. Read only the source needed for edits, missing details or errors. For existing Apps, preserve custom behavior and follow their actual interfaces.
 
 ## UI and design
 
@@ -31,39 +33,17 @@ Start implementing with these signatures. For example, `ListItem` comes from `Li
 
 ### Layout and language
 
-Design mobile-first layouts with readable text, no horizontal overflow and primary actions within safe areas.
-
 Keep layout providers, `UserSyncEffect`, `Toaster`, the inspector script, `viewportFit`, safe areas and `h-full` on `html` and `body`. Optional stable `data-el` values help Canvas targeting. Keep metadata driven by `NEXT_PUBLIC_APP_TITLE` and `NEXT_PUBLIC_APP_DESCRIPTION`.
 
 Use the requested language, defaulting to the conversation language. For one language, set `appLanguage.fixed` in `src/lib/i18n/locale.ts` and write product copy directly in JSX. Skip the language picker and duplicate translations. For multiple languages or a new locale, see `references/i18n.md`.
 
-### Client SDK and requests
+### Data and access
 
-Use public `@eazo/sdk` APIs, `useEazo` for reactive state and SDK login for authentication. Preserve `GET /api/user/profile` and the local users table. Use typed client helpers in `src/lib/api` via `request()` for auth and locale. Import only what the client needs.
+Follow [the quickstart](references/development.md) for client requests, authenticated routes, public submissions, Drizzle and MCP. Preserve the profile route, user table, platform login and locale. Use typed client helpers in `src/lib/api` with `request()` for session and locale. Use the managed database for records, in-memory state for transient UI. Never store business data in browser storage or cookies, including on failure.
 
-```ts
-import { useEazo } from "@eazo/sdk/react";
-import { request } from "@/lib/api/request";
-```
+Share validation, queries and permissions between API routes and authenticated MCP tools. Register core read and write actions. Enforce access in shared server queries. Scope personal records to the authenticated owner. Only approved public endpoints may accept anonymous submissions. Protect management and private results. Keep secrets and private data out of client bundles, source, public assets, logs and error messages.
 
-### Server routes and access
-
-```ts
-import { optionalAuth, requireAuth } from "@/lib/auth";
-import { upsertUser } from "@/lib/db/queries";
-```
-
-- **Private access.** Guard private routes with `requireAuth(request)` from `@/lib/auth` and return its failure response. Scope every private query to authenticated `user.id`. Never trust an owner ID from input. Keep private operations and MCP behind `requireAuth`.
-- **Open submissions.** For public forms such as RSVPs, allow signed-out visitors to submit directly. Use `optionalAuth(request)` only on public routes. Reject invalid sessions. A null author grants no rights to read, edit or delete responses.
-- **Sensitive data.** Keep keys and private data off the client and out of source, public assets, logs and error messages.
-
-### Database and MCP
-
-New Next.js Apps include a managed database. Persist records there via App APIs. Never save business data to `localStorage`, `sessionStorage`, `IndexedDB` or cookies, even on errors. Keep transient UI state in memory. Preserve platform login and locale.
-
-For durable records, include Drizzle schema, queries and migrations in `src/lib/db`. Register core read and write tools in `src/lib/mcp/server.ts`. Share server queries, input validation and access rules between App APIs and MCP tools.
-
-Use the supplied platform environment. For API examples, AI, memory, storage, MCP or notifications, read the relevant section of `references/platform.md`.
+For AI, memory, storage, notifications or further API examples, read only the relevant section of `references/platform.md`.
 
 ### Agent actions
 
