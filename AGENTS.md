@@ -13,24 +13,9 @@ inside the existing page, preserving routes, providers and platform controls.
 For a fallback match, build from the suggested components in this shell.
 Look up props together, e.g. `bunx astryx component Button Dialog TextInput`.
 
-### Visual design
-
-- Follow the user's visual direction and brand. Design around the audience,
-  content and main interaction. Examples can inform an original composition.
-- For everyday tools, trackers and shared lists, default to neutral backgrounds
-  and surfaces. Use `<Card>` (default) or `<Card variant="muted">` for summaries
-  and forms. Avoid large decorative color fills such as `variant="orange"`.
-- Keep primary and secondary actions monochrome. Establish hierarchy with
-  typography, spacing and contrast. Reserve color for meaningful states,
-  feedback, data highlights and small accents. Choose UI colors independently
-  of the App icon.
-- Photography, illustration, motion or expressive themes can suit stories,
-  portfolios and gifts. Use Astryx primitives, props and theme tokens across
-  light and dark modes.
-- When the host shows the App name and icon, avoid repeating them as a header.
-- If setup supplies `data.hero`, `HeroCard` from `@/components/hero-card` is
-  optional. Use it for a single focal point if the image helps. Keep the same
-  choice in the cover preview. Lists and forms often work well on plain surfaces.
+When the host displays the App name and icon, skip the duplicate header.
+If setup returns `data.hero`, import `HeroCard` from `@/components/hero-card`
+to use the selected background.
 
 ### Layout and touch
 
