@@ -2,7 +2,7 @@
 
 ## Start here
 
-Use Bun, Next.js App Router, TypeScript, Astryx and Tailwind v4. Implement the requested interaction in `src/app/page.tsx`. Replace the entire placeholder, including its marker. Prefer one page for a small tool. Add routes only for distinct screens and extract only shared or complex components.
+Use Bun, Next.js App Router, TypeScript, Astryx and Tailwind v4. Implement the requested interaction in `src/app/page.tsx`. Replace the entire placeholder, including its marker, if present. Prefer one page for a small tool. Add routes only for distinct screens and extract only shared or complex components.
 
 For new Apps, use [the framework quickstart](references/development.md) and the setup result. Read the quickstart once, then write the first feature. Keep the existing shell. Read only the source needed for edits, missing details or errors. For existing Apps, preserve custom behavior and follow their actual interfaces.
 
@@ -10,7 +10,7 @@ For new Apps, use [the framework quickstart](references/development.md) and the 
 
 ### Astryx in the Eazo shell
 
-Follow the official Astryx workflow below. The host's `data.astryx.recommendation` completes step 1. Adapt the recommended layout inside the existing page, keeping routes, providers and platform controls. For a fallback match, build from the suggested components in this shell.
+Follow the official Astryx workflow below. The host's `data.astryx.recommendation` completes step 1. Keep routes, providers and platform controls. For a fallback match, build from the suggested components in this shell.
 
 For step 3, use the official signatures already returned in `data.astryx.usage`. Apply `data.astryx.aliases` to component names. `!` marks required props. Import each named export from `@astryxdesign/core/<Name>` unless a different subpath follows `from`. Use the suggested combinations or design your own.
 
@@ -25,11 +25,12 @@ Start implementing with these signatures. For example, `ListItem` comes from `Li
 
 ### Mobile composition
 
-Choose the layout for the task. Screenshots and the optional examples in
-`references/astryx/mobile-patterns.md` are starting points. Mix, change or skip
-them, including when an original design would serve the user better.
-Look up only what helps: P01–03 records, amounts and checklists, P04–05 summaries,
-P06–08 views, people and filters, P09–10 forms and sheets, P11–12 first use and advice.
+Choose the layout for the task. A host-selected starter (`data.uiReference.status`
+equals `installed`) is already in `src/app/page.tsx`. Read it once and adapt,
+combine or replace it freely. Replace demo content and local record state with
+the requested language, actions, data and permissions. Remove unused sample
+media from `public/ui-sample/`. Do not ship simulated actions or placeholder data.
+When starting from scratch, no library files are required.
 
 - Give each region a clear focus. Use spacing and alignment first. A Section can
   separate related content. A single Card can bound a distinct group of records.
