@@ -49,6 +49,12 @@ const groups = {
   Forms: "TextInput NumberInput TextArea Selector SelectorOption DateInput Calendar Switch CheckboxInput",
   Navigation: "SegmentedControl SegmentedControlItem TabList Tab",
 };
+const visualProps = {
+  Section: ["variant", "padding", "dividers"],
+  Card: ["variant", "padding", "elevation"],
+  List: ["hasDividers", "edge", "density"],
+  ListItem: ["description", "startContent", "endContent", "align"],
+};
 const lines = [
   "# Astryx " + version + " · common components",
   "",
@@ -61,7 +67,7 @@ for (const [group, list] of Object.entries(groups)) {
   lines.push("", "## " + group, "");
   for (const name of list.split(" ")) {
     const c = components[name];
-    const fields = (c.props ?? []).filter(p => p.required ||
+    const fields = (c.props ?? []).filter(p => p.required || visualProps[name]?.includes(p.name) ||
       ["value", "onChange", "onClick", "onOpenChange", "isOpen", "children", "label", "gap"].includes(p.name));
     lines.push("- `" + name + " from " + c.import.replace("@astryxdesign/core/", "") + "` " +
       fields.map(p => p.name + (p.required ? "!" : "") + ": " + p.type.replace(/\s+/g," ")).join(", "));

@@ -23,6 +23,23 @@ Start implementing with these signatures. For example, `ListItem` comes from `Li
 - Give an image-backed card one clear focus and leave room for the image. Choose the composition that fits the content, such as a centered milestone or a bottom-aligned title. Avoid repeating information or crowding the card with controls. Move secondary details below it when helpful.
 - When the host displays the App name and icon, skip the duplicate header.
 
+### Mobile composition
+
+Choose the layout for the task. Screenshots and the optional examples in
+`references/astryx/mobile-patterns.md` are starting points. Mix, change or skip
+them, including when an original design would serve the user better.
+Look up only what helps: P01–03 records, amounts and checklists, P04–05 summaries,
+P06–08 views, people and filters, P09–10 forms and sheets, P11–12 first use and advice.
+
+- Give each region a clear focus. Use spacing and alignment first. A Section can
+  separate related content. A single Card can bound a distinct group of records.
+  For dense data, consider plain rows with dividers. Avoid a card per row by default.
+- Keep headings, labels and amounts aligned. Let the parent own padding and try
+  List edge="flush" inside a padded surface. Use hasDividers for scan lines.
+  A lone row still needs a visible grouping or action cue.
+- Preserve context as results load or change. A photo-led or expressive screen
+  may need no extra surface at all.
+
 ## Mobile experience
 
 - **Layout.** Prefer one scrolling column on phones. Fit tables, dialogs and sheets within the available safe width, including at larger text sizes.

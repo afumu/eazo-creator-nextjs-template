@@ -11,7 +11,7 @@ Select → Selector, Textarea → TextArea, Input → TextInput, InputNumber →
 - `HStack from HStack` gap: 0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10, children: ReactNode
 - `Grid from Grid` gap: 0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10, children: ReactNode
 - `GridSpan from Grid` children: ReactNode
-- `Section from Section` children: ReactNode
+- `Section from Section` variant: 'section' | 'transparent' | 'muted', children: ReactNode, dividers: Array<'top' | 'bottom' | 'start' | 'end'>, padding: 0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10
 - `FormLayout from FormLayout` children: ReactNode
 - `Divider from Divider` label: ReactNode
 
@@ -21,11 +21,11 @@ Select → Selector, Textarea → TextArea, Input → TextInput, InputNumber →
 - `Text from Text` children!: ReactNode
 - `Icon from Icon` icon!: IconName | NamespacedIconName | ComponentType<SVGProps>, label: string
 - `Badge from Badge` label!: ReactNode
-- `Card from Card` children: ReactNode
+- `Card from Card` children: ReactNode, padding: 0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10, variant: 'default' | 'transparent' | 'muted' | 'blue' | 'cyan' | 'gray' | 'green' | 'orange' | 'pink' | 'purple' | 'red' | 'teal' | 'yellow', elevation: 'none' | 'low' | 'med' | 'high'
 - `Avatar from Avatar` onClick: (e: MouseEvent) => void
 - `AvatarGroup from AvatarGroup` children!: ReactNode
-- `List from List` children!: ReactNode
-- `ListItem from List` label!: ReactNode, onClick: (e: MouseEvent) => void
+- `List from List` children!: ReactNode, density: 'compact' | 'balanced' | 'spacious', hasDividers: boolean, edge: 'padded' | 'flush' | 'outset' | 'bleed'
+- `ListItem from List` label!: ReactNode, description: ReactNode, startContent: ReactNode, endContent: ReactNode, onClick: (e: MouseEvent) => void, align: 'center' | 'start' | 'first-line'
 - `EmptyState from EmptyState` title!: string
 - `ProgressBar from ProgressBar` label!: string, value: number
 
