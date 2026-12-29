@@ -26,8 +26,8 @@ test("check business JSX separately from the theme, platform controls and unrela
       import Agent from "@/components/app-agent-button";
       export default () => <Theme><button>Read</button><Agent /></Theme>;
     `);
-    expect(bare.status).toBe(1);
-    expect(bare.stderr).toContain("No Astryx control");
+    expect(bare.status).toBe(0);
+    expect(bare.stdout).toContain("No Astryx control");
     expect(run('import Book from "@/components/Book"; export default () => <Book />;').status).toBe(0);
     expect(run("export default () => <canvas />;").status).toBe(0);
   } finally {

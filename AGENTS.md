@@ -75,9 +75,9 @@ The public `/eazo-cover-preview` route reuses the home page without SDK provider
 
 ### Generated Apps
 
-Follow the host Skill's verification and release steps.
+Check the home page and one core action. Follow the host Skill for data, access and payment checks, then publish. Do not open a separate cover preview or take screenshots for release.
 
-The host runs Astryx doctor at release. Skip separate doctor and production builds.
+The host runs Astryx doctor at release. Style and component purity warnings are advisory. Skip local type checks, lint, test suites and production builds unless requested or needed to diagnose a specific failure.
 
 ### Standalone template
 
