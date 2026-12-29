@@ -13,16 +13,27 @@ inside the existing page, preserving routes, providers and platform controls.
 For a fallback match, build from the suggested components in this shell.
 Look up props together, e.g. `bunx astryx component Button Dialog TextInput`.
 
-- Design around the audience, content and main interaction. Follow the user's
-  visual direction. Feel free to adapt, combine or skip reference designs.
-- Default to Astryx Neutral, monochrome controls and restrained accents.
-  Use typography and spacing for hierarchy. Photography, illustration, motion
-  or a more expressive theme can suit a story, artwork or personal gift.
-  Use Astryx primitives, props and theme tokens across light and dark modes.
+### Visual design
+
+- Follow the user's visual direction and brand. Design around the audience,
+  content and main interaction. Examples can inform an original composition.
+- For everyday tools, trackers and shared lists, default to neutral backgrounds
+  and surfaces. Use `<Card>` (default) or `<Card variant="muted">` for summaries
+  and forms. Avoid large decorative color fills such as `variant="orange"`.
+- Keep primary and secondary actions monochrome. Establish hierarchy with
+  typography, spacing and contrast. Reserve color for meaningful states,
+  feedback, data highlights and small accents. Choose UI colors independently
+  of the App icon.
+- Photography, illustration, motion or expressive themes can suit stories,
+  portfolios and gifts. Use Astryx primitives, props and theme tokens across
+  light and dark modes.
 - When the host shows the App name and icon, avoid repeating them as a header.
 - If setup supplies `data.hero`, `HeroCard` from `@/components/hero-card` is
   optional. Use it for a single focal point if the image helps. Keep the same
   choice in the cover preview. Lists and forms often work well on plain surfaces.
+
+### Layout and touch
+
 - Prefer one scrolling column on phones. Fit tables, dialogs and sheets within
   the available safe width, including at larger text sizes.
 - Keep touch targets at least 44 × 44 CSS pixels and actions above the keyboard.
