@@ -20,6 +20,7 @@ Start implementing with these signatures. For example, `ListItem` comes from `Li
 
 - Use any references selected by the host Skill as inspiration. Adapt the layout and hierarchy to the user's needs. The screenshots stay in the Skill.
 - If setup returns `data.hero`, import `HeroCard` from `@/components/hero-card` to use the selected background.
+- Give an image-backed card one clear focus and leave room for the image. Choose the composition that fits the content, such as a centered milestone or a bottom-aligned title. Avoid repeating information or crowding the card with controls. Move secondary details below it when helpful.
 - When the host displays the App name and icon, skip the duplicate header.
 
 ## Mobile experience
