@@ -27,6 +27,8 @@ Follow the official Astryx workflow below. The host's `data.astryx.recommendatio
 
 ### Layout and language
 
+Design mobile-first layouts with readable text, no horizontal overflow and primary actions within safe areas.
+
 Keep layout providers, `UserSyncEffect`, `Toaster`, the inspector script, `viewportFit`, safe areas and `h-full` on `html` and `body`. Optional stable `data-el` values help Canvas targeting. Keep metadata driven by `NEXT_PUBLIC_APP_TITLE` and `NEXT_PUBLIC_APP_DESCRIPTION`.
 
 Use the requested language, defaulting to the conversation language. For one language, set `appLanguage.fixed` in `src/lib/i18n/locale.ts` and write product copy directly in JSX. Skip the language picker and duplicate translations. For multiple languages or a new locale, see `references/i18n.md`.
@@ -89,9 +91,9 @@ The public `/eazo-cover-preview` route reuses the home page without SDK provider
 
 ### Generated Apps
 
-Follow the host Skill's verification and release steps. Start at 390px. Check wrapping, horizontal overflow, keyboard clearance and the last scrollable action. Expand to 375px if layout is uncertain.
+Follow the host Skill's verification and release steps.
 
-The host runs Astryx doctor during verification and reuses a passing result for unchanged source at release. Skip separate doctor and production builds.
+The host runs Astryx doctor at release. Skip separate doctor and production builds.
 
 ### Standalone template
 
