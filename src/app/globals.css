@@ -98,6 +98,7 @@ body {
   flex-direction: column;
   flex-shrink: 0;
   box-sizing: border-box;
+  min-width: 0;
   min-height: 100dvh;
   padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
 }
@@ -122,6 +123,26 @@ body {
 
 @utility min-h-app {
   min-height: var(--app-height);
+}
+
+@utility app-content {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 1rem;
+}
+
+@utility app-numeric {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* Viewport-fixed bars sit outside the root's padded content box. */
+@utility app-bottom-actions {
+  padding-top: 0.75rem;
+  padding-right: calc(1rem + var(--safe-right));
+  padding-bottom: calc(0.75rem + var(--safe-bottom));
+  padding-left: calc(1rem + var(--safe-left));
 }
 
 @utility safe-pt {

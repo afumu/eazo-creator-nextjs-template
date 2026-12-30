@@ -35,9 +35,18 @@ When starting from scratch, no library files are required.
 - Give each region a clear focus. Use spacing and alignment first. A Section can
   separate related content. A single Card can bound a distinct group of records.
   For dense data, consider plain rows with dividers. Avoid a card per row by default.
-- Keep headings, labels and amounts aligned. Let the parent own padding and try
-  List edge="flush" inside a padded surface. Use hasDividers for scan lines.
+- Keep ordinary cards flat (Card defaults to `elevation="none"`). Avoid added
+  `shadow-*` classes and nested cards. Use space, subtle borders or surface tone
+  for grouping. Preserve focus and selection rings. Floating controls, overlays
+  and expressive designs can use depth where it helps.
+- Align headings and content to one gutter. Use `app-content` once on the page
+  container for a 1rem inset. For records, prefer List and ListItem. Try
+  List edge="flush" inside a padded surface and hasDividers for scan lines.
   A lone row still needs a visible grouping or action cue.
+- For comparisons, use Astryx Table with shared header and body column widths
+  and alignment. Set numeric columns to `align: "end"`. Use `app-numeric` for
+  compact amounts in custom rows. Let names wrap. On narrow screens, move
+  secondary fields below labels or scroll only the table horizontally.
 - Preserve context as results load or change. A photo-led or expressive screen
   may need no extra surface at all.
 
@@ -46,6 +55,11 @@ When starting from scratch, no library files are required.
 - **Layout.** Prefer one scrolling column on phones. Fit tables, dialogs and sheets within the available safe width, including at larger text sizes.
 - **Touch.** Keep touch targets at least 44 × 44 CSS pixels and actions above the keyboard.
 - **Safe area.** Keep `.eazo-app-root` and its four safe insets. Use `h-app` for a single screen or `min-h-app` for scrolling pages. Avoid double padding on children.
+- **Bottom actions.** Prefer an in-flow footer beside a scrollable body in
+  `h-app`. For a viewport-fixed bar spanning both edges, use `app-bottom-actions`
+  alone for padding. Reserve its rendered height in the scroll area, accounting
+  for any bottom inset already reserved. Keep the last row reachable when
+  labels wrap or the keyboard opens.
 - **Immersive media.** Put `data-eazo-immersive` on the direct page element. Use `safe-pt`, `safe-pb` and `safe-px` on exposed controls and fixed overlays.
 
 ## Platform integration
