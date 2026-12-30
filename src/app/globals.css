@@ -40,6 +40,13 @@ body {
   touch-action: manipulation;
 }
 
+/* Flatten page cards without clearing Astryx's separate selection ring. */
+.eazo-app-root .astryx-card:not(
+  :is(dialog, [role="dialog"], [role="alertdialog"], [popover], .astryx-popover, .astryx-bottom-sheet) *
+) {
+  --_card-elevation: 0 0 transparent;
+}
+
 @media (max-width: 640px), (pointer: coarse) {
   .eazo-app-root .astryx-button {
     min-height: 44px;
