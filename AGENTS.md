@@ -4,6 +4,19 @@
 
 Use Bun, Next.js App Router, TypeScript, Astryx and Tailwind v4. Implement the requested interaction in `src/app/page.tsx`. Replace the entire placeholder, including its marker, if present. Prefer one page for a small tool. Add routes only for distinct screens and extract only shared or complex components.
 
+### First screen
+
+- Build the visible UI with Astryx, even when setup returns `fallback`. Prefer
+  `VStack` and `HStack` for layout, `List` and `ListItem` for records, and
+  matching inputs and `Button` for actions. Use `data.astryx.usage` for props.
+  The shell provider only supplies the theme. Custom charts, immersive scenes
+  and interactions without a suitable component can use custom markup.
+- On mobile, lead with the user's main task. Skip the name and icon when the
+  host already shows them. Group related rows with spacing or dividers. For
+  everyday tools, prefer neutral buttons and flat surfaces without shadows.
+  Reserve accents for meaningful changes or status. Use imagery only when
+  it helps the content. Examples are optional, and the layout is yours.
+
 For new Apps, use [the framework quickstart](references/development.md) and the setup result. Read the quickstart once, then write the first feature. Keep the existing shell. Read only the source needed for edits, missing details or errors. For existing Apps, preserve custom behavior and follow their actual interfaces.
 
 ## UI and design
@@ -21,7 +34,6 @@ Start implementing with these signatures. For example, `ListItem` comes from `Li
 - Use any references selected by the host Skill as inspiration. Adapt the layout and hierarchy to the user's needs. The screenshots stay in the Skill.
 - If setup returns `data.hero`, import `HeroCard` from `@/components/hero-card` to use the selected background.
 - Give an image-backed card one clear focus and leave room for the image. Choose the composition that fits the content, such as a centered milestone or a bottom-aligned title. Avoid repeating information or crowding the card with controls. Move secondary details below it when helpful.
-- When the host displays the App name and icon, skip the duplicate header.
 
 ### Mobile composition
 
